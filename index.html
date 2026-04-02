@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Plan del Viernes</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:flex-start;
+background:linear-gradient(135deg,#ffd6e7,#ffe9a8);
+font-family:Arial;
+overflow:hidden;
+}
+
+.container{
+text-align:center;
+margin-top:80px;
+}
+
+h1{
+font-size:32px;
+margin-bottom:40px;
+}
+
+button{
+font-size:28px;
+padding:18px 35px;
+border:none;
+border-radius:14px;
+cursor:pointer;
+}
+
+#si{
+background:#4CAF50;
+color:white;
+}
+
+#no{
+background:#ff4d4d;
+color:white;
+position:fixed;
+}
+
+.emoji{
+position:fixed;
+bottom:-80px;
+font-size:55px;
+animation:subir 5s linear forwards;
+}
+
+@keyframes subir{
+from{transform:translateY(0);}
+to{transform:translateY(-120vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>STEFY PLAN PAL VIERNES NO FALTES!!!</h1>
+
+<button id="si" onclick="aceptar()">SI</button>
+<button id="no">NO</button>
+
+</div>
+
+<script>
+
+const botonNo=document.getElementById("no");
+const botonSi=document.getElementById("si");
+
+function moverBoton(){
+
+const ancho=botonNo.offsetWidth;
+const alto=botonNo.offsetHeight;
+
+const maxX=window.innerWidth-ancho-10;
+const maxY=window.innerHeight-alto-10;
+
+let x,y;
+
+const siRect=botonSi.getBoundingClientRect();
+
+do{
+
+x=Math.random()*maxX;
+y=Math.random()*maxY;
+
+}while(
+x < siRect.right + 20 &&
+x + ancho > siRect.left - 20 &&
+y < siRect.bottom + 20 &&
+y + alto > siRect.top - 20
+);
+
+botonNo.style.left=x+"px";
+botonNo.style.top=y+"px";
+
+}
+
+botonNo.addEventListener("mouseover",moverBoton);
+botonNo.addEventListener("touchstart",moverBoton);
+
+function aceptar(){
+
+if(navigator.vibrate){
+navigator.vibrate([200,100,200]);
+}
+
+document.body.innerHTML=`
+<h1 style="font-size:42px;text-align:center;margin-top:35vh;">
+BUENA ELECCIÓN 😎<br>
+VAMOS A LOS GO KARTS!! 🏎️💨
+</h1>
+`;
+
+setInterval(crearCelebracion,200);
+
+}
+
+function crearCelebracion(){
+
+const item=document.createElement("div");
+item.className="emoji";
+
+const emojis=["🎈","🎉","🎊","✨"];
+item.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+item.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(item);
+
+setTimeout(()=>item.remove(),5000);
+
+}
+
+</script>
+
+</body>
+</html>
